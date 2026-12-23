@@ -1,3 +1,15 @@
+// Sofle-J (PandaKB, board "eyelash_sofle") — Yannick's CSA keymap
+//
+// Host layout: macOS "Canadian French - CSA" (com.apple.keylayout.Canadian-CSA).
+// Everything is written in CSA HID positions, never in US assumptions:
+//   é = FSLH   è = APOS   à = BSLH   ù = GRAVE   ç = RBKT
+//   dead ^ = LBKT   dead ¨ = LS(LBKT)   ? = LS(N6)   / = LA(FSLH)
+//   ' = LS(COMMA)  " = LS(DOT)   < = LA(COMMA)   > = LA(DOT)
+//   \ = LA(APOS)   | = LA(MINUS)   ~ = LA(RBKT)   ` = LA(LBKT)
+//
+// Layers:  0 base (keycaps true, 5-way = arrows)  1 accents left thumb
+//          2 accents right thumb  3 FN (key right of ?/)  4 spare
+
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1200  // 600
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 25   // 10
 
@@ -37,7 +49,162 @@
         tap-ms = <100>;
     };
 
+    rgb_encoder: rgb_encoder {
+        compatible = "zmk,behavior-sensor-rotate";
+        #sensor-binding-cells = <0>;
+        bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
+
+        tap-ms = <100>;
+    };
+
     behaviors {
+        // ---------- base layer: make the keycaps true (CSA host) ----------
+        // ' / "   (the è key in CSA)
+        mm_apos: mm_apos {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LS(COMMA)>, <&kp LS(DOT)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // , / <
+        mm_comma: mm_comma {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&kp LA(COMMA)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // . / >
+        mm_dot: mm_dot {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp LA(DOT)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // / / ?   (the é key in CSA)
+        mm_slash: mm_slash {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LA(FSLH)>, <&kp LS(N6)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // \ / |   (the à key in CSA)
+        mm_bslh: mm_bslh {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LA(APOS)>, <&kp LA(MINUS)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // 6 / ^   (Shift+6 = "?" in CSA, so Shift gives a literal ^ instead)
+        mm_six: mm_six {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N6>, <&caret>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // ---------- accents on layer 1 / layer 2 (dead ^ + letter) ----------
+        // Shift is masked by the mod-morph, so the dead key stays a circumflex
+        // and the capital is typed with an implicit Shift inside the macro.
+        mm_a: mm_a {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&circ_a>, <&circ_a_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        mm_i: mm_i {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&circ_i>, <&circ_i_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        mm_o: mm_o {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&circ_o>, <&circ_o_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        mm_u: mm_u {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&circ_u>, <&circ_u_up>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+    };
+
+    macros {
+        // literal ^  (dead circumflex, then space)
+        caret: caret {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp SPACE>;
+            label = "caret";
+        };
+        circ_a: circ_a {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp A>;
+            label = "circ_a";
+        };
+        circ_a_up: circ_a_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp LS(A)>;
+            label = "circ_a_up";
+        };
+        circ_i: circ_i {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp I>;
+            label = "circ_i";
+        };
+        circ_i_up: circ_i_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp LS(I)>;
+            label = "circ_i_up";
+        };
+        circ_o: circ_o {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp O>;
+            label = "circ_o";
+        };
+        circ_o_up: circ_o_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp LS(O)>;
+            label = "circ_o_up";
+        };
+        circ_u: circ_u {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp U>;
+            label = "circ_u";
+        };
+        circ_u_up: circ_u_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <12>;
+            tap-ms = <6>;
+            bindings = <&kp LBKT &kp LS(U)>;
+            label = "circ_u_up";
+        };
     };
 
     combos {
@@ -49,76 +216,59 @@
         };
     };
 
-    macros {
-        SHIFT_MCLK: SHIFT_MCLK {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&macro_press>,
-                <&kp LEFT_SHIFT>,
-                <&macro_press>,
-                <&mkp MB3>,
-                <&macro_pause_for_release>,
-                <&macro_release>,
-                <&kp LEFT_SHIFT &mkp MB3>;
-
-            label = "SHIFT_MCLK";
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
         layer0 {
             bindings = <
-&kp ESC     &kp N1     &kp N2        &kp N3        &kp N4  &kp N5       &kp UP_ARROW     &kp N6     &kp N7     &kp N8     &kp N9           &kp N0      &kp BACKSPACE
-&kp TAB     &kp Q      &kp W         &kp E         &kp R   &kp T        &kp DOWN_ARROW   &kp Y      &kp U      &kp I      &kp O            &kp P       &kp BSLH
-&kp CAPS    &kp A      &kp S         &kp D         &kp F   &kp G        &kp LEFT_ARROW   &kp H      &kp J      &kp K      &kp L            &kp SEMI    &kp APOS
-&kp LSHFT   &kp Z      &kp X         &kp C         &kp V   &kp B        &kp RIGHT_ARROW  &kp N      &kp M      &kp COMMA  &kp DOT          &kp FSLH    &kp ENTER
-&kp C_MUTE  &kp LCTRL  &kp LEFT_GUI  &kp LEFT_ALT  &mo 1   &kp SPACE    &kp ENTER        &kp SPACE  &kp ENTER  &mo 2      &kp RIGHT_SHIFT  &kp DELETE
+&kp ESC     &kp N1     &kp N2        &kp N3        &kp N4  &kp N5       &kp UP_ARROW     &mm_six    &kp N7     &kp N8     &kp N9           &kp N0      &kp BSPC
+&kp TAB     &kp Q      &kp W         &kp E         &kp R   &kp T        &kp DOWN_ARROW   &kp Y      &kp U      &kp I      &kp O            &kp P       &mm_bslh
+&kp CAPS    &kp A      &kp S         &kp D         &kp F   &kp G        &kp LEFT_ARROW   &kp H      &kp J      &kp K      &kp L            &kp SEMI    &mm_apos
+&kp LSHFT   &kp Z      &kp X         &kp C         &kp V   &kp B        &kp RIGHT_ARROW  &kp N      &kp M      &mm_comma  &mm_dot          &mm_slash   &mo 3
+&kp LS(COMMA)  &kp LCTRL  &kp LGUI  &kp LALT  &mo 1   &kp SPACE    &kp ENTER        &kp SPACE  &kp ENTER  &mo 2      &kp RSHFT  &kp DELETE
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
-            display-name = "LAYER0";
+            sensor-bindings = <&scroll_encoder>;
+            display-name = "BASE";
         };
 
         layer_1 {
             bindings = <
-&kp GRAVE   &kp F1           &kp F2          &kp F3           &kp F4           &kp F5             &mmv MOVE_UP     &kp F6           &kp F7           &kp F8      &kp F9     &kp F10           &trans
-&trans      &kp GRAVE        &mkp LCLK       &mkp MCLK        &mkp RCLK        &mkp MB4           &mmv MOVE_DOWN   &kp PG_UP        &kp END          &kp UP      &kp HOME   &kp MINUS         &kp EQUAL
-&trans      &kp TILDE        &trans          &trans           &trans           &mkp MB5           &mmv MOVE_LEFT   &kp PG_DN        &kp LEFT         &kp DOWN    &kp RIGHT  &kp LEFT_BRACKET  &kp RIGHT_BRACKET
-&trans      &rgb_ug RGB_OFF  &rgb_ug RGB_ON  &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &rgb_ug RGB_SPI    &mmv MOVE_RIGHT  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &kp INSERT  &kp F11    &kp F12           &trans
-&kp C_MUTE  &trans           &trans          &trans           &trans           &trans             &mkp LCLK        &trans           &trans           &trans      &trans     &trans
+&trans  &kp F11  &kp F12  &kp PLUS  &kp MINUS  &kp ASTERISK  &mmv MOVE_UP     &kp LA(FSLH)  &kp EQUAL  &kp PERCENT  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans
+&trans  &trans   &trans   &kp FSLH  &trans     &trans        &mmv MOVE_DOWN   &trans        &kp GRAVE  &mm_i        &mm_o                 &trans                 &kp LA(MINUS)
+&trans  &kp BSLH &trans   &trans    &trans     &trans        &mmv MOVE_LEFT   &trans        &trans     &trans       &trans                &kp LA(RBKT)           &kp LA(LBKT)
+&trans  &trans   &trans   &kp RBKT  &trans     &trans        &mmv MOVE_RIGHT  &trans        &trans     &kp LA(COMMA) &kp LA(DOT)          &kp LA(APOS)           &trans
+&kp LS(COMMA)  &trans  &trans  &trans  &trans  &trans    &mkp LCLK        &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "layer1";
+            display-name = "ACCENTS-L";
             sensor-bindings = <&scroll_encoder>;
         };
 
         layer_2 {
             bindings = <
-&kp TILDE  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &mmv MOVE_UP     &kp F6  &kp F7  &kp F8      &kp F9     &kp F10      &trans
-&trans     &bt BT_CLR    &bt BT_CLR_ALL  &trans        &trans        &trans          &mmv MOVE_DOWN   &trans  &trans  &kp F11     &kp F12    &kp UNDER    &kp PLUS
-&trans     &out OUT_USB  &out OUT_BLE    &trans        &trans        &trans          &mmv MOVE_LEFT   &trans  &trans  &trans      &trans     &kp LBRC     &kp RBRC
-&trans     &sys_reset    &trans          &bootloader   &trans        &trans          &mmv MOVE_RIGHT  &trans  &trans  &sys_reset  &soft_off  &bootloader  &trans
-&trans     &trans        &trans          &trans        &trans        &trans          &mkp LCLK        &trans  &trans  &trans      &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &mmv MOVE_UP     &kp LBKT   &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &kp APOS &trans  &trans  &mmv MOVE_DOWN   &trans     &mm_u   &trans  &trans  &trans  &trans
+&trans  &mm_a   &trans  &trans  &trans  &trans  &mmv MOVE_LEFT   &trans     &trans  &trans  &trans  &trans  &kp LS(LBKT)
+&trans  &trans  &trans  &trans  &trans  &trans  &mmv MOVE_RIGHT  &trans     &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &mkp LCLK        &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "layer2";
+            display-name = "ACCENTS-R";
             sensor-bindings = <&scroll_encoder>;
         };
 
         layer_3 {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp F1   &kp F2   &kp F3   &kp F4   &kp F5   &trans   &kp F6   &kp F7   &kp F8   &kp F9   &kp F10  &trans
+&trans  &rgb_ug RGB_TOG  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &trans   &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &trans  &trans
+&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans   &bt BT_CLR  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans
+&trans  &out OUT_USB  &out OUT_BLE  &kp PG_UP  &kp PG_DN  &kp HOME  &trans   &kp END  &kp INSERT  &sys_reset  &bootloader  &soft_off  &trans
+&kp C_MUTE  &trans  &trans  &trans  &trans  &trans  &trans   &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "layer3";
-            sensor-bindings = <&scroll_encoder>;
+            display-name = "FN";
+            sensor-bindings = <&rgb_encoder>;
         };
 
         layer_4 {
@@ -127,10 +277,10 @@
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "layer4";
+            display-name = "SPARE";
             sensor-bindings = <&scroll_encoder>;
         };
     };
